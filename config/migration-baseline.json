@@ -37,5 +37,6 @@
   "20261018_existing_product_type_links.sql": "aa54d2391adf7bebe53f69a5787bdfdfc7703400663f5331cfcaccc691ad6179",
   "20261019_products_active_by_default.sql": "ea4d741984e825b5c0f50d24c0de33319ad52fd07969b3572a09345e83d56757",
   "20261020_bulk_product_actions.sql": "e009eaff7d12c5c6ba03b0213904afa8fbb68884fd7bff3d728aaa731d94a46e",
-  "20261104_electros_menu_and_mattresses.sql": "88edf1525e74b6b1e1ef13e27dc26ae78cd959e5b0d8aad4a056b2682399ce2f"
+  "20261104_electros_menu_and_mattresses.sql": "88edf1525e74b6b1e1ef13e27dc26ae78cd959e5b0d8aad4a056b2682399ce2f",
+  "20261201_card_interest.sql": "e3078f9a7805691138ae213960036cf38b27d71553cf0f53768e60a1cffa1740"
 }

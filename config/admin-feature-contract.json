@@ -21,13 +21,14 @@
       "tipos dinâmicos abaixo das subcategorias no catálogo e no painel",
       "publicação automática de novos produtos",
       "seleção e ações em massa no catálogo",
-      "navegação de Eletros e Colchões sem duplicar produtos"
+      "navegação de Eletros e Colchões sem duplicar produtos",
+      "preço à vista e juros de 10% no cartão em qualquer parcelamento"
     ]
   },
   "database": {
     "executionMode": "manual-incremental-only",
-    "lastVerifiedAt": "2026-11-04",
-    "lastVerifiedSchema": "20261104_electros_menu_and_mattresses.sql",
+    "lastVerifiedAt": "2026-12-01",
+    "lastVerifiedSchema": "20261201_card_interest.sql",
     "pendingMigrations": [],
     "appliedMigrations": [
       "20261005_product_dimensions_numeric.sql",
@@ -46,7 +47,8 @@
       "20261018_existing_product_type_links.sql",
       "20261019_products_active_by_default.sql",
       "20261020_bulk_product_actions.sql",
-      "20261104_electros_menu_and_mattresses.sql"
+      "20261104_electros_menu_and_mattresses.sql",
+      "20261201_card_interest.sql"
     ]
   },
   "features": [
@@ -261,6 +263,14 @@
         { "file": "storefront-cms.js", "contains": ["featured: Boolean(row.featured), createdAt: row.created_at", "on_sale,created_at,og_image_url"] },
         { "file": "styles.css", "contains": [".catalogue .catalog-tools{display:flex!important", ".catalogue .catalog-tools select:focus-visible"] },
         { "file": "scripts/test-catalog-sort.mjs", "contains": ["ordenação numérica, nomes, datas e destaques"] }
+      ]
+    },
+    {
+      "name": "juros de 10% no cartão",
+      "checks": [
+        { "file": "app.js", "contains": ["const cardUnitPrice=", "function cartCardInterest(", "Juros do cartão (10%)"] },
+        { "file": "supabase/migrations/20261201_card_interest.sql", "contains": ["unit_price := round(cash_price * 1.10, 2)", "if payment_method_value = 'card' then"] },
+        { "file": "scripts/test-card-pricing.mjs", "contains": ["preço à vista preservado", "installmentCount:1", "installmentCount:10"] }
       ]
     },
     {

@@ -3084,7 +3084,7 @@
       ['environment_id', 'Ambiente', 'relation', true, 'environments'], ['category_id', 'Subcategoria', 'relation', true, 'categories'], ['type_id', 'Tipo (opcional)', 'producttypes', false, 'category_types'],
       ['sku', 'Código / SKU (opcional)', 'text'], ['brand_id', 'Marca (opcional)', 'relation', false, 'brands']
     ] },
-    { key: 'price', label: 'Preço e condições', help: 'Preço normal, promoção e parcelamento.', fields: [
+    { key: 'price', label: 'Preço e condições', help: 'Informe o preço à vista. No cartão, o site acrescenta 10% de juros em qualquer número de parcelas.', fields: [
       ['price', 'Preço normal', 'number', true], ['promotional_price', 'Preço promocional (opcional)', 'number'],
       ['installment_enabled', 'Permitir parcelamento', 'checkbox'], ['max_installments', 'Máximo de parcelas', 'number']
     ] },
