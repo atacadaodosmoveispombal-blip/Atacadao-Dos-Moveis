@@ -237,11 +237,11 @@ function contextualProductQuestion(query) {
 }
 
 function productAnswer(product, question) {
-  if (question === 'price') return product.price == null ? `O preço de ${product.name} não está informado no catálogo. Posso abrir o produto ou chamar a loja.` : `${product.name} está por ${formatMoney(product.price)}${product.oldPrice ? ` (antes ${formatMoney(product.oldPrice)})` : ''}.`;
+  if (question === 'price') return product.price == null ? `O preço de ${product.name} não está informado no catálogo. Posso abrir o produto ou chamar a loja.` : `${product.name} está por ${formatMoney(product.price)} à vista${product.oldPrice ? ` (antes ${formatMoney(product.oldPrice)})` : ''}. No cartão, ${formatMoney(product.cardPrice ?? Math.round(Math.round(product.price * 100) * 1.1) / 100)}, com 10% de juros.`;
   if (question === 'freeShipping') return product.freeShipping ? `Sim, ${product.name} está marcado com Frete Grátis.` : `${product.name} não está marcado com Frete Grátis no momento.`;
   if (question === 'freeAssembly') return product.freeAssembly ? `Sim, ${product.name} está marcado com Armação Gratuita.` : `${product.name} não está marcado com Armação Gratuita no momento.`;
   if (question === 'availability') return product.available ? `Sim, ${product.name} está disponível no catálogo agora.` : `${product.name} está indisponível no momento.`;
-  if (question === 'installments') return product.installmentCount && product.installmentValue ? `${product.name} pode aparecer em até ${product.installmentCount}x de ${formatMoney(product.installmentValue)}.` : `O catálogo não informa parcelamento para ${product.name}.`;
+  if (question === 'installments') return product.installmentCount && product.installmentValue ? `${product.name} pode aparecer em até ${product.installmentCount}x de ${formatMoney(product.installmentValue)}, com 10% de juros no cartão.` : `O catálogo não informa parcelamento para ${product.name}.`;
   return '';
 }
 
@@ -255,7 +255,7 @@ function ambiguousTableChoices(products, environments, query, spec) {
 function storeInfoResult(type, store = {}) {
   if (type === 'payment') {
     const methods = [store.pixEnabled ? 'PIX' : '', store.cardEnabled ? `cartão${store.maxInstallments ? ` em até ${store.maxInstallments}x` : ''}` : '', store.pickupEnabled ? 'retirada na loja' : '', store.deliveryEnabled ? 'entrega' : ''].filter(Boolean);
-    return { type: 'info', text: methods.length ? `As opções públicas configuradas são: ${methods.join(', ')}.` : 'As formas de pagamento ainda não estão informadas no site. Posso chamar a loja para confirmar.' };
+    return { type: 'info', text: methods.length ? `As opções públicas configuradas são: ${methods.join(', ')}.${store.cardEnabled ? ' No cartão, há 10% de juros independentemente do número de parcelas.' : ''}` : 'As formas de pagamento ainda não estão informadas no site. Posso chamar a loja para confirmar.' };
   }
   if (type === 'location') {
     const address = [store.address, store.city, store.state].filter(Boolean).join(' · ');
@@ -382,7 +382,7 @@ export function mountVirtualAssistant({ launcher, api = window.StorefrontNavigat
     const card = document.createElement('article'); card.className = 'virtual-assistant-product';
     const oldPrice = product.oldPrice ? `<del>${formatMoney(product.oldPrice)}</del>` : '';
     const currentPrice = product.price == null ? '<strong>Consulte o preço</strong>' : `<strong>${formatMoney(product.price)}</strong>`;
-    const installment = product.installmentCount && product.installmentValue ? `<small>ou ${product.installmentCount}x de ${formatMoney(product.installmentValue)}</small>` : '';
+    const installment = product.installmentCount && product.installmentValue ? `<small>cartão: ${product.installmentCount}x de ${formatMoney(product.installmentValue)}</small>` : '';
     const badges = [product.freeShipping ? '<span>FRETE GRÁTIS</span>' : '', product.freeAssembly ? '<span>ARMAÇÃO GRATUITA</span>' : '', !product.available ? '<span class="is-unavailable">INDISPONÍVEL</span>' : ''].join('');
     card.innerHTML = `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" width="112" height="92"><div class="virtual-assistant-product-copy"><small>${escapeHtml([product.environment, product.subcategory].filter(Boolean).join(' · '))}</small><h3>${escapeHtml(product.name)}</h3><div class="virtual-assistant-product-price">${oldPrice}${currentPrice}${installment}</div>${badges ? `<div class="virtual-assistant-product-badges">${badges}</div>` : ''}<div class="virtual-assistant-product-actions"></div></div>`;
     const actions = card.querySelector('.virtual-assistant-product-actions');

@@ -428,7 +428,7 @@
       specifications: row.specifications && typeof row.specifications === 'object' ? row.specifications : {},
       dimensions: dimensionText, material: row.material || '', mirrorFeature: row.mirror_feature || '', ribbedFeature: row.ribbed_feature || '', color: row.color || '', warranty: row.warranty || '',
       installmentCount: row.installment_enabled && Number.isInteger(installments) && installments > 0 && sellingPrice ? installments : null,
-      installmentValue: row.installment_enabled && Number.isInteger(installments) && installments > 0 && (defaultVariant?.price ?? sellingPrice) ? (defaultVariant?.price ?? sellingPrice) / installments : null, sku: defaultVariant?.sku || row.sku || '', baseSku: row.sku || '',
+      installmentValue: row.installment_enabled && Number.isInteger(installments) && installments > 0 && (defaultVariant?.price ?? sellingPrice) ? Math.round(Math.round((defaultVariant?.price ?? sellingPrice) * 100) * 1.1) / 100 / installments : null, sku: defaultVariant?.sku || row.sku || '', baseSku: row.sku || '',
       stock: row.variants_enabled && variants.length ? variantStockTotal : Number(row.stock_quantity || 0), baseStock: row.variants_enabled && variants.length ? variantStockTotal : Number(row.stock_quantity || 0), basePrice: sellingPrice, baseOld: sellingPrice < regularPrice ? regularPrice : null, originColorId: row.origin_color_id || '', originColor: row.origin_color || null, variantsEnabled: Boolean(row.variants_enabled && variants.length), variationType: row.variation_type || '', variants, campaign: Boolean(row.is_campaign || campaignPromotions.length),
       productOptions,
       whatsappEnabled: row.whatsapp_enabled !== false, cartEnabled: row.cart_enabled !== false,
